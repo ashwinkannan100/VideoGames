@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Game, Four Worlds: how the planet plays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="prog"></div>
+<header class="hero">
+  <h1>The best-selling game of all time sold 83 million copies.<br>Almost nobody in Japan bought it.</h1>
+  <p>Wii Sports moved 41.5M copies in North America and 3.8M in Japan. Is "what the world plays" a real thing, or four different stories sharing one chart?</p>
+  <svg id="hero" viewBox="0 0 600 140" role="img" aria-label="Wii Sports copies sold by region"></svg>
+  <p class="hint">Scroll to find out</p>
+</header>
+
+<main class="scrolly">
+  <div class="steps">
+    <section class="step" data-view="area" data-ann="none"><h2>And: the world fell in love</h2><p>Between 1980 and 2008, yearly sales of the best-selling titles in this dataset climbed from a trickle into hundreds of millions of copies. Each colored band is one region.</p></section>
+    <section class="step" data-view="area" data-ann="peak"><h2>But: the boom ended fast</h2><p>Sales peaked in the late 2000s, then fell sharply. (Recent years are thin in this dataset, so the final drop is partly a data artifact. We flag that rather than hide it.)</p></section>
+    <section class="step" data-view="stream" data-ann="none"><h2>Every era had its machine</h2><p>Switch from regions to hardware. Each stream is a platform, and the whole boom is a relay race between consoles. Hover any stream for its lifetime sales.</p></section>
+    <section class="step" data-view="stream" data-ann="PS2"><h2>One console, a whole era</h2><p>The PlayStation 2 carried a huge share of the 2000s on its own. Platforms rise and die, and the audience for each one is different.</p></section>
+    <section class="step" data-view="share" data-ann="none"><h2>Look closer at who bought what</h2><p>Same genres, same decades. Now each bar shows where a genre's copies were sold, with every genre scaled to 100%. If tastes were universal, every bar would look alike.</p></section>
+    <section class="step" data-view="share" data-ann="Role-Playing"><h2>Japan's genre</h2><p>Role-playing games are the one place where Japan's red segment dominates.</p></section>
+    <section class="step" data-view="share" data-ann="Shooter"><h2>The West's genre</h2><p>Shooters are almost entirely a North American and European story. Japan barely registers.</p></section>
+  <section class="step" data-view="pub" data-ann="none"><h2>Publishers are specialists too</h2><p>The pattern repeats one level up. Darker cells mean a bigger share of that publisher's copies. Few publishers spread evenly across genres.</p></section>
+    <section class="step" data-view="pub" data-ann="Electronic Arts"><h2>Sports is EA's home turf</h2><p>Set it against Nintendo's row: the two biggest publishers in this view have very different centers of gravity.</p></section>
+    <section class="step" data-view="scatter" data-ann="none"><h2>Every game, one axis</h2><p>Now zoom to individual games. Left means sold almost only in the West, right means sold mostly in Japan. The empty middle is the point: games rarely split the difference. Notice that both edges are crowded: huge numbers of games sold in only one market. Click a genre in the legend to isolate it.</p></section>
+    <section class="step" data-view="scatter" data-ann="labels"><h2>The giants cross borders</h2><p>Labels mark the games above 15M copies, and they sit away from the edges. Region-locked games stay small, and the blockbusters are the ones that also found a Japanese audience.</p></section>
+  </div>
+  <div class="stage"><svg id="chart" viewBox="0 0 800 560" role="img" aria-label="Chart that changes as you scroll"></svg><div id="tip" class="tip"></div></div>
+</main>
+
+<section class="explore">
+  <h2>Therefore: your turn</h2>
+  <p>"Best-seller" depends on where you stand. Pick a region and drag the year to watch the ranking change.</p>
+  <div class="ctrl" id="regionBtns"></div>
+  <label class="slider">Sales through <b id="yr">2016</b><input id="yrIn" type="range" min="1985" max="2016" value="2016"></label>
+  <div class="xgrid"><svg id="bars" viewBox="0 0 560 400"></svg><ol id="top" class="top"></ol></div>
+</section>
+
+<section class="explore notes"><h2>Project notes</h2>
+<h3>What we have done so far</h3>
+<p>We cleaned the vgsales dataset by dropping games without a release year and limiting the analysis to 1980–2016, where the data is dense. We built a scroll-driven story whose single sticky chart changes as each step enters the screen. So far it contains a regional stacked-area chart, a platform streamgraph, a genre-share chart, a publisher heatmap and a scatterplot of Japan share against global sales. Each view has hover tooltips and annotations computed directly from the data, and the final section lets readers explore any region and period themselves. We also added an animated opening chart of Wii Sports sales and a scroll progress bar.</p>
+<h3>What will be the most challenging part</h3>
+<p>The hardest part is keeping one sticky chart readable while it transforms between five very different views. Each transition has to feel continuous, and the text steps must trigger at the right scroll position on every screen size. A second challenge is honesty about the data: it only includes games above roughly 100k copies, and the last years are sparse, so a naive reading of the decline after 2008 would be misleading. Finally, the scatterplot draws more than a thousand points, so avoiding overplotting while keeping it fast needs careful tuning of opacity, radius and filtering.</p></section>
+<footer class="take">
+  <h2>The takeaway</h2>
+  <p>There is no single "global" gamer. A global ranking hides at least two audiences with opposite tastes, so the genre that tops the world chart is often just the one the largest market buys. Interactive shares make this visible in seconds; a single total never could.</p>
+  <p class="src">Data: vgsales (Kaggle), approx. 16,600 titles with 100k+ copies sold; sales in millions. Built with D3.js.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>addEventListener("scroll",()=>{prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+"%"})</script>
+<script src="script.js"></script>
+</body></html>
